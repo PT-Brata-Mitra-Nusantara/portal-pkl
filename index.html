@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT Brata Mitra Nusantara | Portal PKL & Prakerin</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --orange: #F97316;
+    --orange-dark: #EA580C;
+    --orange-light: #FDBA74;
+    --cream: #FFF7EE;
+    --ink: #1F2937;
+    --muted: #6B7280;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  h1,h2,h3,h4,h5,.brand-title{
+    font-family: 'Poppins', sans-serif;
+  }
+
+  a{ text-decoration:none; }
+
+  /* ===== Navbar ===== */
+  .navbar-custom{
+    background:#fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    padding: 14px 0;
+  }
+
+  .logo-badge{
+    width:46px;height:46px;
+    border-radius:50%;
+    border:2px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    color: var(--orange-dark);
+    font-weight:800;
+    font-size:18px;
+  }
+
+  .brand-title{
+    font-weight:700;
+    color: var(--orange-dark);
+    font-size:17px;
+    line-height:1.1;
+    margin-bottom:0;
+  }
+
+  .brand-sub{
+    font-size:12px;
+    color: var(--muted);
+  }
+
+  .nav-link-custom{
+    color:#374151 !important;
+    font-weight:500;
+    font-size:15px;
+    padding: 8px 14px !important;
+    position:relative;
+  }
+
+  .nav-link-custom.active{
+    color: var(--orange-dark) !important;
+  }
+
+  .nav-link-custom.active::after{
+    content:"";
+    position:absolute;
+    left:14px; right:14px; bottom:-2px;
+    height:2px;
+    background: var(--orange);
+    border-radius:2px;
+  }
+
+  .btn-kontak{
+    background: var(--orange);
+    color:#fff;
+    border-radius:50px;
+    padding:10px 22px;
+    font-weight:600;
+    font-size:14.5px;
+    border:none;
+    white-space:nowrap;
+  }
+  .btn-kontak:hover{ background:var(--orange-dark); color:#fff; }
+
+  /* ===== Hero ===== */
+  .hero-section{
+    background: linear-gradient(180deg, #FFF3E4 0%, #FFFDF9 60%);
+    position:relative;
+    overflow:hidden;
+    padding-top: 60px;
+    padding-bottom: 40px;
+  }
+
+  .hero-title{
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height:1.15;
+    color:#1F2937;
+  }
+  .hero-title .accent{
+    color: var(--orange);
+    display:block;
+  }
+
+  .hero-desc{
+    color: var(--muted);
+    font-size:1.02rem;
+    max-width:480px;
+    margin-top:16px;
+  }
+
+  .btn-primary-hero{
+    background: var(--orange);
+    border:none;
+    color:#fff;
+    font-weight:600;
+    padding:13px 26px;
+    border-radius:10px;
+    font-size:15px;
+  }
+  .btn-primary-hero:hover{ background:var(--orange-dark); color:#fff; }
+
+  .btn-secondary-hero{
+    background:#fff;
+    border:1px solid #E5E7EB;
+    color:#1F2937;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:10px;
+    font-size:15px;
+  }
+  .btn-secondary-hero:hover{ background:#f9fafb; }
+
+  /* ===== Hero Image (gedung) - diperbesar & responsive ===== */
+  .hero-section .hero-image-wrap{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    width:100%;
+    max-width:100%;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    flex-shrink:0;
+  }
+  .hero-section .hero-image-wrap img{
+    position:absolute;
+    top:0; left:0;
+    width:100% !important;
+    height:100% !important;
+    max-width:100%;
+    object-fit:cover;
+    object-position:center;
+    border-radius:20px;
+    display:block;
+  }
+
+  /* ===== Stats bar ===== */
+  .stats-card{
+    background:#fff;
+    border-radius:18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    padding: 28px 20px;
+    margin-top: 30px;
+    position:relative;
+    z-index:5;
+  }
+
+  .stat-icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:22px;
+    flex-shrink:0;
+  }
+
+  .stat-icon.orange1{ background: var(--orange); }
+  .stat-icon.orange2{ background: #FB923C; }
+  .stat-icon.orange3{ background: var(--orange-dark); }
+  .stat-icon.orange4{ background:#FDBA74; }
+
+  .stat-number{
+    font-weight:800;
+    font-size:1.7rem;
+    color:#1F2937;
+    margin-bottom:0;
+  }
+  .stat-label-top{
+    font-weight:600;
+    font-size:14px;
+    color:#374151;
+  }
+  .stat-label-bottom{
+    font-size:12.5px;
+    color: var(--muted);
+  }
+
+  /* ===== Project Section ===== */
+  .section-projects{
+    padding: 70px 0 40px;
+  }
+
+  .section-title{
+    font-weight:800;
+    font-size:1.7rem;
+    color:#1F2937;
+    position:relative;
+    display:inline-block;
+  }
+  .section-title::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-8px;
+    width:46px; height:4px;
+    background: var(--orange);
+    border-radius:4px;
+  }
+
+  .filter-btn{
+    border-radius:50px;
+    padding:8px 20px;
+    font-weight:600;
+    font-size:14px;
+    border:1px solid #E5E7EB;
+    background:#fff;
+    color:#374151;
+  }
+  .filter-btn.active{
+    background: var(--orange);
+    border-color: var(--orange);
+    color:#fff;
+  }
+
+  .project-card{
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    background:#fff;
+    height:100%;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .project-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+  }
+
+  .project-cover{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:18px;
+  }
+  .project-cover::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%);
+  }
+  .project-cover-text{
+    position:relative;
+    z-index:2;
+    color:#fff;
+    font-weight:800;
+    font-size:1.05rem;
+    line-height:1.25;
+  }
+
+  .badge-type{
+    position:absolute;
+    top:14px; right:14px;
+    z-index:3;
+    background: var(--orange);
+    color:#fff;
+    font-size:11.5px;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:50px;
+  }
+
+  .project-body{
+    padding:16px 18px 18px;
+  }
+
+  .student-avatar{
+    width:44px;height:44px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .student-name{
+    font-weight:700;
+    font-size:14.5px;
+    margin-bottom:0;
+    color:#1F2937;
+  }
+  .student-school{
+    font-size:12.5px;
+    color: var(--muted);
+  }
+
+  .btn-outline-project{
+    border:1px solid #E5E7EB;
+    color:#1F2937;
+    font-weight:600;
+    font-size:13px;
+    border-radius:8px;
+    padding:8px 0;
+  }
+  .btn-outline-project:hover{ background:#f9fafb; }
+
+  .btn-fill-project{
+    background: var(--orange);
+    color:#fff;
+    font-weight:600;
+    font-size:13px;
+    border-radius:8px;
+    padding:8px 0;
+    border:none;
+  }
+  .btn-fill-project:hover{ background: var(--orange-dark); color:#fff; }
+
+  .btn-lihat-semua{
+    background: var(--orange);
+    color:#fff;
+    font-weight:600;
+    padding:13px 30px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+  }
+  .btn-lihat-semua:hover{ background:var(--orange-dark); color:#fff; }
+
+  /* ===== Footer ===== */
+  .footer-section{
+    background: linear-gradient(180deg, #FFF7EE 0%, #FFE8CE 100%);
+    padding-top:60px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .footer-title{
+    font-weight:700;
+    color:#1F2937;
+    font-size:16px;
+    margin-bottom:14px;
+  }
+
+  .footer-link{
+    display:block;
+    color: var(--muted);
+    font-size:14.5px;
+    margin-bottom:10px;
+  }
+  .footer-link:hover{ color: var(--orange-dark); }
+
+  .footer-contact-item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color: var(--muted);
+    font-size:14.5px;
+    margin-bottom:12px;
+  }
+  .footer-contact-item i{
+    color: var(--orange);
+    margin-top:3px;
+  }
+
+  .social-icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:16px;
+  }
+
+  .footer-bottom{
+    background: var(--orange);
+    color:#fff;
+    text-align:center;
+    font-size:13.5px;
+    padding:12px 0;
+    margin-top:40px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 991px){
+    .hero-title{ font-size:2.1rem; }
+    .hero-section .hero-image-wrap{
+      aspect-ratio: 16 / 9;
+      margin-top:28px;
+    }
+  }
+
+  @media (max-width: 767px){
+    .hero-title{ font-size:1.8rem; }
+    .hero-section .hero-image-wrap{ aspect-ratio: 4 / 3; }
+    .stats-card{ padding:22px 14px; }
+    .stat-number{ font-size:1.4rem; }
+  }
+
+  @media (max-width: 575px){
+    .hero-section .hero-image-wrap{ aspect-ratio: 1 / 1; border-radius:16px; }
+    .hero-section .hero-image-wrap img{ border-radius:16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="logo-badge"><img src="gambar/logo.jpg" width="50" alt=""></div>
+      <div>
+        <p class="brand-title mb-0">PT BRATA MITRA NUSANTARA</p>
+        <div class="brand-sub">Portal PKL & Prakerin</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="#">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#project">Project Siswa</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#project">Repository</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#project">Tentang Kami</a></li>
+      </ul>
+      <a href="#" class="btn btn-kontak"><i class="bi bi-telephone-fill me-1"></i> Kontak Kami</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1 class="hero-title">
+          Portal PKL & Prakerin
+          <span class="accent">PT Brata Mitra Nusantara</span>
+        </h1>
+        <p class="hero-desc">
+          Wadah project, karya, dan pembelajaran siswa selama mengikuti Praktek Kerja Lapangan di PT Brata Mitra Nusantara.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#project" class="btn btn-primary-hero">Lihat Project Siswa <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#" class="btn btn-secondary-hero"><i class="bi bi-people-fill me-1"></i> Tentang Kami</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-image-wrap">
+          <img src="gambar/lkppp.png" alt="Gedung PT Brata Mitra Nusantara">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROJECT SISWA ===== -->
+<section class="section-projects" id="project">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+      <h2 class="section-title">Project Siswa Terbaru</h2>
+      <div class="d-flex flex-wrap gap-2" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="website">Website</button>
+        <button class="filter-btn" data-filter="aplikasi">Aplikasi</button>
+        <button class="filter-btn" data-filter="desain">Desain</button>
+        <button class="filter-btn" data-filter="lainnya">Lainnya</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="projectGrid">
+
+      <!-- Project 1 -->
+      <div class="col-md-6 col-lg-3 project-item" data-cat="website">
+        <div class="project-card">
+          <div class="project-cover" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80')">
+            <span class="badge-type">Website</span>
+            <div class="project-cover-text">Top Up Game<br>Aman Dan Terpecaya</div>
+          </div>
+          <div class="project-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img class="student-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="M. Iqbal">
+              <div>
+                <p class="student-name">M. Iqbal</p>
+                <div class="student-school">SMKN 1 Jaya Krama</div>
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-6"><a href="#" class="btn btn-outline-project w-100"><i class="bi bi-globe2 me-1"></i>Lihat Website</a></div>
+              <div class="col-6"><a href="#" class="btn btn-fill-project w-100"><i class="bi bi-github me-1"></i>Lihat Repository</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      
+
+      <!-- Project 3 -->
+      
+
+      <!-- Project 4 -->
+      
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="logo-badge"><img src="gambar/logo.jpg" width="50" alt=""></div>
+          <p class="brand-title mb-0" style="font-size:16px;">PT Brata Mitra Nusantara</p>
+        </div>
+        <p class="text-muted" style="font-size:14.5px; max-width:280px;">Membangun Generasi Digital yang Kompeten dan Siap Kerja</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" style="background:#FF0000;"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon" style="background:#25D366;"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-icon" style="background:#1F2937;"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <p class="footer-title">Quick Link</p>
+        <a href="#" class="footer-link">Beranda</a>
+        <a href="#" class="footer-link">Project Siswa</a>
+        <a href="#project" class="footer-link">Repository</a>
+        <a href="#" class="footer-link">Tentang Kami</a>
+        <a href="#" class="footer-link">Kontak Kami</a>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <p class="footer-title">Hubungi Kami</p>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i> +62 812-3456-7890</div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i> info@bratamitra.com</div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i> Jl. Contoh No.123, Kota Contoh</div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <p class="footer-title">Ikuti Kami</p>
+        <div class="d-flex gap-2">
+          <a href="#" class="social-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" style="background:#FF0000;"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon" style="background:#25D366;"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-icon" style="background:#1F2937;"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2026 PT Brata Mitra Nusantara. All rights reserved.
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Filter Project Siswa
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      projectItems.forEach(item => {
+        if(filter === 'all' || item.getAttribute('data-cat') === filter){
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
